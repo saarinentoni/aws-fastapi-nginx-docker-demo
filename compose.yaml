@@ -1,5 +1,6 @@
 services:
   api:
+    build: ./app
     image: demo_api
     container_name: demo_api
     restart: unless-stopped

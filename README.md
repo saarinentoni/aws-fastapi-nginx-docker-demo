@@ -2,36 +2,37 @@
 
 This project demonstrates a production-style web application deployed on AWS EC2 using Docker and Docker Compose.
 
+The setup follows a common real-world backend architecture where:
+- Nginx acts as a reverse proxy
+- FastAPI runs as an internal backend service
+- Docker Compose orchestrates multiple containers
+- Only Nginx is publicly exposed to the internet
+
 ## Overview
 
 The application consists of:
-
 - FastAPI backend (Python)
 - Nginx reverse proxy
 - Docker Compose orchestration
 - Amazon Linux 2023 (EC2)
 - Public HTTP access via AWS Security Groups
 
-The backend service is not directly exposed to the internet.  
-Nginx acts as a reverse proxy and forwards requests to the internal FastAPI container.
-
----
+The backend service is not directly exposed to the internet.
+Nginx forwards incoming HTTP requests to the internal FastAPI container.
 
 ## Architecture
 
-Internet  
-   ↓  
-AWS Security Group (Port 80 open)  
-   ↓  
-EC2 Instance (Amazon Linux 2023)  
-   ↓  
-Docker Network  
-   ↓  
-Nginx (Reverse Proxy, Port 80)  
-   ↓  
-FastAPI (Port 8000, internal only)  
-
----
+Internet
+    ↓
+AWS Security Group (Port 80 open)
+    ↓
+EC2 Instance (Amazon Linux 2023)
+    ↓
+Docker Network
+    ↓
+Nginx (Reverse Proxy, Port 80)
+    ↓
+FastAPI (Port 8000, internal only)
 
 ## Technologies Used
 
@@ -40,49 +41,58 @@ FastAPI (Port 8000, internal only)
 - Nginx
 - FastAPI
 - AWS EC2
-- Linux (Amazon Linux 2023)
+- Amazon Linux 2023
 - Git & GitHub
-
----
 
 ## Endpoints
 
-- `/` → Returns application message
-- `/health` → Health check endpoint
+/ → Returns application message
+/health → Health check endpoint
 
-Example:
+Example request:
 
-GET /health  
-{
-  "status": "ok"
-}
+GET /health
 
----
+Example response:
+
+{ "status": "ok" }
 
 ## Running Locally
 
-Make sure Docker and Docker Compose are installed.
+Requirements:
+- Docker
+- Docker Compose (either `docker-compose` or `docker compose`)
 
-git clone https://github.com/saarinentoni/aws-fastapi-nginx-docker-demo.git  
-cd aws-fastapi-nginx-docker-demo  
-docker-compose up -d --build  
+Clone and start:
 
-Then open:
+git clone https://github.com/saarinentoni/aws-fastapi-nginx-docker-demo.git
+cd aws-fastapi-nginx-docker-demo
+docker-compose up -d --build
+
+If using the newer Docker CLI:
+
+docker compose up -d --build
+
+Open in browser:
 
 http://localhost
 
----
+Health check:
+
+http://localhost/health
+
+Stop the application:
+
+docker-compose down
 
 ## What This Project Demonstrates
 
 - Multi-container architecture
 - Reverse proxy configuration
 - Internal container networking
-- Public cloud deployment
+- Public cloud deployment (AWS EC2)
 - Production-style backend setup
 - Version control with GitHub
-
----
 
 ## Future Improvements
 
@@ -92,9 +102,10 @@ http://localhost
 - Container health checks
 - Logging and monitoring
 
----
-
 ## Author
 
-Toni Saarinen  
+Toni Saarinen
 https://github.com/saarinentoni
+
+
+
