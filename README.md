@@ -59,31 +59,40 @@ Example response:
 
 ## Running Locally
 
-Requirements:
-- Docker
-- Docker Compose (either `docker-compose` or `docker compose`)
+### Requirements
+- Docker (Docker Desktop recommended)
+- Docker Compose (works with both `docker compose` and `docker-compose`)
 
-Clone and start:
+### Start
 
 git clone https://github.com/saarinentoni/aws-fastapi-nginx-docker-demo.git
 cd aws-fastapi-nginx-docker-demo
-docker-compose up -d --build
-
-If using the newer Docker CLI:
-
 docker compose up -d --build
 
-Open in browser:
+If your system uses the legacy command:
 
+docker-compose up -d --build
+
+
+### Test
+
+Open in browser:
 http://localhost
 
 Health check:
-
 http://localhost/health
 
-Stop the application:
+Or test with curl:
+curl -i http://localhost/health
 
+
+### Stop
+
+docker compose down
+
+Legacy:
 docker-compose down
+
 
 ## What This Project Demonstrates
 
